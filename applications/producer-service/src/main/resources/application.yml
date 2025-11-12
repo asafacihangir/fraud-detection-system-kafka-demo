@@ -1,0 +1,11 @@
+server:
+  port: 9191
+
+spring:
+  application:
+    name: fraud-detection-system-producer
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer

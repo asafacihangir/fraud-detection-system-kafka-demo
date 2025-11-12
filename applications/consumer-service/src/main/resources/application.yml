@@ -1,0 +1,13 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: fraud-detection-system-consumer
+  kafka:
+    bootstrap-servers: localhost:9092
+    streams:
+      application-id: fraud-detection-streams
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde

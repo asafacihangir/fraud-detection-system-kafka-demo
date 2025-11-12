@@ -1,0 +1,23 @@
+version: '3'
+
+tasks:
+  kafka:start:
+    desc: Start Kafka and Zookeeper containers
+    cmds:
+      - docker-compose -f deployment/docker/kafka.yml up -d
+
+  kafka:stop:
+    desc: Stop Kafka and Zookeeper containers
+    cmds:
+      - docker-compose -f deployment/docker/kafka.yml down
+
+  kafka:logs:
+    desc: Show Kafka and Zookeeper logs
+    cmds:
+      - docker-compose -f deployment/docker/kafka.yml logs -f
+
+  kafka:restart:
+    desc: Restart Kafka and Zookeeper containers
+    cmds:
+      - task: kafka:stop
+      - task: kafka:start
